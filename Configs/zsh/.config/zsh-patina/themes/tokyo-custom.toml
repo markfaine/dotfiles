@@ -1,0 +1,19 @@
+# Location: ~/.config/zsh-patina/themes/tokyo-custom.toml
+[metadata]
+extends = "tokyonight" # Inherits base mappings from the built-in theme
+
+[styles]
+# Tokyo Night Palette Mappings
+# #7aa2f7 = Blue (Commands)  | #9ece6a = Green (Strings) | #bb9af7 = Purple (Keywords)
+# #e0af68 = Yellow (Options) | #f7768e = Red (Errors)    | #565f89 = Dark Gray (Comments)
+
+"meta.command" = { foreground = "#7aa2f7", bold = true }
+"string.quoted" = { foreground = "#9ece6a" }
+"keyword.control" = { foreground = "#bb9af7" }
+"variable.parameter" = { foreground = "#e0af68" }
+"comment.line" = { foreground = "#565f89", italic = true }
+
+# Customize zsh-patina's unique dynamic features
+"dynamic.missing" = { foreground = "#f7768e", underline = true } # Red for invalid commands
+"dynamic.path" = { foreground = "#73daca", underline = true }    # Teal for existing file paths
+

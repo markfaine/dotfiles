@@ -119,3 +119,6 @@
 	HEAD = 7 4
 [diff]
 	colorMoved = zebra
+[credential "https://gitlab.enms.ndc.nasa.gov"]
+	helper = 
+	helper = !/home/mfaine/.local/share/mise/installs/glab/1.92.1/bin/glab auth git-credential

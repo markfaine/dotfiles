@@ -1,12 +1,12 @@
 [tools]
-# Core Runtime
-node = "latest"
 
 # NPM Packages
 "npm:yaml-language-server" = "latest"
 "npm:bash-language-server" = "latest"
+"npm:copilot" = "latest"
 "npm:gitlab-search" = "latest"
 "npm:vscode-langservers-extracted" = "4.10.0"
+"npm:@google/gemini-cli" = "0.29.5"
 
 # Other Runtimes
 python = "3.13"
@@ -21,10 +21,14 @@ terraform-lsp = "latest"
 terraform-validator = "latest"
 tflint = "latest"
 packer = "latest"
+make = "latest"
 gh = "latest"
 glab = "latest"
 gopass = "latest"
 "ubi:docker/docker-credential-helpers" = { version = "latest", matching = "pass", rename_exe = "docker-credential-pass" }
+
+# Development Tools
+"aqua:neovim/neovim" = "latest"
 lua-language-server = "latest"
 stylua = "latest"
 tree-sitter = "latest"
@@ -35,6 +39,9 @@ markdownlint-cli2 = "latest"
 marksman = "2026-02-08"
 editorconfig-checker = "latest"
 usage = "latest"
+
+# Python Tools (via pipx)
+uv = "latest"
 pipx = "latest"
 "pipx:pydocstyle" = "latest"
 "pipx:yapf" = "latest"
@@ -74,14 +81,11 @@ tmux = "latest"
 glow = "latest"
 lazydocker = "latest"
 yarn = "latest"
-neovim = "latest"
-"aqua:Mikescher/better-docker-ps" = "latest"
-yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
-"github:michel-kraemer/zsh-patina" = "latest"
-uv = "latest"
-"aqua:binwiederhier/ntfy" = "latest"
-"aqua:google-antigravity/antigravity-cli" = "latest"
 "npm:opencommit" = "latest"
+node = "latest"
+shellcheck = "0.11.0"
+"github:michel-kraemer/zsh-patina" = "latest"
+"github:google-antigravity/antigravity-cli" = "latest"
 
 [env]
 _.source = '.env'

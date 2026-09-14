@@ -89,30 +89,7 @@ zstyle :bracketed-paste-magic filter-active url-quote-magic
 # Double dot expansion
 # ==============================================================================
 # Also see: ~/.zshenv for bindkeys
-# I find this just double dots too much, even when it's not valid
-# So see this function
-# zle -N _double_dot_expand
-
-double_dot_expand() {
-    # If it's a fresh start (space then ..) or an extension (slash then ..)
-    if [[ "$LBUFFER" =~ '(^| )\.\.$' ]]; then
-        LBUFFER="${LBUFFER%??}../.."
-    elif [[ "$LBUFFER" =~ '/\.\.$' ]]; then
-        LBUFFER="${LBUFFER%??}../.."
-    else
-        zle self-insert
-    fi
-}
-
-# Ensure the widget is registered and bound properly
-zle -N double_dot_expand
-bindkey '.' double_dot_expand
-
-# ==============================================================================
-# Load paths from ~/.paths
-# ==============================================================================
-# Load all PATH entries from .paths file
-_load_paths
+zle -N _double_dot_expand
 
 # ==============================================================================
 # Activate Mise
@@ -125,10 +102,9 @@ fi
 # Znap Plugin Loading
 # ==============================================================================
 # Docs: https://github.com/marlonrichert/zsh-snap
-# "MichaelAquilina/zsh-you-should-use" \
 _load_plugins \
-  "MrXcitement/zsh-bat" \
   "marlonrichert/zcolors" \
+  "MrXcitement/zsh-bat" \
   "thetic/extract,,,extract" \
   "zap-zsh/sudo" \
   "laggardkernel/zsh-thefuck,,,tf" || return
@@ -139,18 +115,33 @@ _load_plugins \
 # Load SSH identities into existing agent (assumes agent is already running via
 # systemd, gpg-agent, keychain, or system default)
 
-# SSH Identity Management
+# Define key paths
+CONFIG_KEY=$(grep -m1 "IdentityFile" "$ZDOTDIR/.ssh/config" 2>/dev/null | awk '{print $2}' | sed "s|^~|$HOME|")
+DEFAULT_KEY="$HOME/.ssh/id_rsa"
+SSH_ENV="$HOME/.ssh/agent.env"
 
-# Fallback if systemd agent isn't running
-# if [[ ! -S "$SSH_AUTH_SOCK" ]]; then
-#     if [[ -f "$SSH_ENV" ]]; then
-#         . "$SSH_ENV" > /dev/null
-#     fi
-#     # If still not running after sourcing, start it
-#     ps -p "$SSH_AGENT_PID" >/dev/null 2>&1 || start_agent
-# fi
-#
-#load_ssh_identities
+if [ -f "${SSH_ENV}" ]; then
+    zdebug ".zshrc: Sourcing $SSH_ENV"
+    . "${SSH_ENV}" > /dev/null
+    ps -ff | grep ${SSH_AGENT_PID} | grep ssh-agent > /dev/null || start_agent
+else
+    zdebug ".zshrc: Starting ssh-agent"
+    start_agent
+fi
+
+# Load identities once per shell initialization
+load_ssh_identities
+
+# ==============================================================================
+# Load Shell Aliases
+# ==============================================================================
+if [[ -f "$ZDOTDIR/.aliases" ]]; then
+  zdebug ".zshrc: Loading shell aliases"
+  # shellcheck source=/dev/null
+  . "$ZDOTDIR/.aliases"
+else
+  zdebug ".zshrc: No aliases file found"
+fi
 
 # ==============================================================================
 # Trash/Recycle Bin Management
@@ -185,6 +176,12 @@ _load_aliases
 if [ -x /usr/bin/dircolors ]; then
   test -r "$ZDOTDIR/.dircolors" && eval "$(dircolors -b "$ZDOTDIR/.dircolors")" || eval "$(dircolors -b)"
 fi
+
+# ==============================================================================
+# Load paths from ~/.paths
+# ==============================================================================
+# Load all PATH entries from .paths file
+_load_paths
 
 # ==============================================================================
 # Theme-Agnostic Color Configuration
@@ -228,18 +225,9 @@ fi
 # Load order here avoids autosuggestions/pure recursion on Enter.
 
 _load_plugins "zsh-users/zsh-completions,,src" || return
-#_load_plugins "zsh-users/zsh-syntax-highlighting" || return # no longer needed with zsh-patina
 _load_plugins "zsh-users/zsh-autosuggestions" || return
 _load_plugins "zsh-users/zsh-history-substring-search" || return
 _load_plugins "sindresorhus/pure,,." || return
-
-# ==============================================================================
-# Activate zsh-patina (Syntax Highlighting)
-# ==============================================================================
-# Use Znap eval to cache the activation script for performance.
-if (( $+commands[zsh-patina] )); then
-  znap eval zsh-patina 'zsh-patina activate'
-fi
 
 # ==============================================================================
 # Keybindings
@@ -260,10 +248,6 @@ bindkey "${terminfo[kcub1]}"  backward-char          # Left Arrow
 bindkey "${terminfo[kcuf1]}"  forward-char           # Right Arrow
 bindkey "${terminfo[kcbt]}"   reverse-menu-complete  # Shift-Tab
 
-bindkey "^H" backward-delete-char
-bindkey '\e[H' beginning-of-line
-bindkey '\e[F' end-of-line
-
 # Terminal-Specific Fixes (Ctrl + Arrows for Word Jumping)
 # These codes work across Kitty, Windows Terminal, and Konsole
 bindkey '^[[1;5C' forward-word       # Ctrl+Right
@@ -273,6 +257,10 @@ bindkey '^[[1;5D' backward-word      # Ctrl+Left
 autoload -z edit-command-line
 zle -N edit-command-line
 bindkey "^X^E" edit-command-line
+
+# Double dot expansion
+# Bind the dot key to the widget
+# bindkey "." _double_dot_expand
 
 # Optional: Ensure the expansion doesn't break normal completion
 bindkey -M isearch "." self-insert
@@ -290,3 +278,12 @@ if [[ -f "$ZDOTDIR/.zshrc.local" ]]; then
   # shellcheck source=/dev/null
   . "$ZDOTDIR/.zshrc.local"
 fi
+
+# ==============================================================================
+# Activate zsh-patina
+# ==============================================================================
+eval "$(zsh-patina activate)"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/mfaine/.local/bin:$PATH"

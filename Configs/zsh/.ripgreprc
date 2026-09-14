@@ -79,5 +79,8 @@
 #--ignore-file
 #.gitignore
 
+# Ignore file
+# --ignore-file=/home/mfaine/.rignore
+
 # Search all types by default
 #--type all

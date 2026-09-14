@@ -119,20 +119,21 @@ export EDITOR=nvim
 export SYSTEMD_EDITOR=nvim
 
 # # Pager for various commands (bat provides syntax highlighting)
-# if (( $+commands[bat] )); then
-#   export PAGER="bat"
-# else
-#   export PAGER="less"
-# fi
+if (( $+commands[bat] )); then
+  export PAGER="bat -p"
+  alias cat='bat -p'
+else
+  export PAGER="less"
+fi
 
-# # Pager for git commands (use default PAGER)
-# export GIT_PAGER="$PAGER"
+# Pager for git commands (use default PAGER)
+export GIT_PAGER="$PAGER"
 
 # # Pager for man pages (use default PAGER)
-# export MANPAGER="$PAGER"
+export MANPAGER="bat -plman"
 
 # # Pager for systemd commands
-# export SYSTEMD_PAGER="$PAGER"
+export SYSTEMD_PAGER="$PAGER"
 
 # ==============================================================================
 # Input
@@ -171,7 +172,7 @@ export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --inline-info \
 
 # File Previews (CTRL-T)
 if (( $+commands[bat] )); then
-    export FZF_CTRL_T_OPTS="--preview 'bat --color=always --line-range :500 {}'"
+    export FZF_CTRL_T_OPTS="--preview 'bat -p {}'"
 fi
 
 # Directory Previews (ALT-C)

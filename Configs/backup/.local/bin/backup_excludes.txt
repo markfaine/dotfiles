@@ -1,0 +1,12 @@
+.cache
+.dbus
+.gvfs
+.local/share/Trash
+.vscode-server
+.npm
+node_modules
+.thumbnails
+*.log
+__pycache__
+*bak*
+*backup*

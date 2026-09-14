@@ -9,7 +9,7 @@ alias vim='nvim'
 alias vi='nvim'
 
 # Stock vim/vi access (for when you really need the original)
-alias svim="/usr/bin/vim"
+alias svim="/usr/bin/vi"
 
 # ==============================================================================
 # Directory Navigation
@@ -177,5 +177,6 @@ alias mypath='echo -e ${PATH//:/\\n}'
 # ==============================================================================
 # Reload shell configuration
 alias zbrc='exec zsh'
+[ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
 
-alias ssh='kitten ssh'
+

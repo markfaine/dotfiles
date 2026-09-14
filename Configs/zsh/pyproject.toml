@@ -4,7 +4,7 @@ name = "Default"
 version = "0.0.1"
 description = "Manages the default virtual environment"
 authors = [{ name = "mfaine", email = "mark.faine@nasa.gov" }]
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 license = { text = "Proprietary" }
 dependencies = [
     "ansible (==9.5.1)",
@@ -15,8 +15,13 @@ dependencies = [
     "passlib (>=1.7.4,<2.0.0)",
     "requests==2.32.5",
     "pyyaml>=6.0.2",
-    "readmeai>=0.6.3",
-    "aider-install>=0.2.0",
+    "pandas>=3.0.1",
+    "matplotlib>=3.10.9",
+    "seaborn>=0.13.2",
+    "dnacentersdk>=2.11.2",
+    "python-gitlab>=8.3.0",
+    "nats>=1.4.4",
+    "pykickstart>=3.76",
 ]
 
 [dependency-groups]
@@ -33,7 +38,7 @@ dev = [
     "detect-secrets>=1.5.0",
 ]
 docs = [
-    "antsibull-docs>=2.16.3",
+    "antsibull-docs",
     "css-inline>=0.14.0",
     "docutils>=0.21.2",
     "furo>=2024.8.6",
@@ -58,7 +63,16 @@ docs = [
 ]
 
 [tool.uv]
+system-certs = true
 package = false
+
+[[tool.uv.index]]
+# GitLab Group PyPI registry
+# Note: These URLs are specific to the GitLab instance and group used by this project.
+name = "gitlab"
+url = "https://gitlab.enms.ndc.nasa.gov/api/v4/groups/32/-/packages/pypi/simple"
+publish-url = "https://gitlab.enms.ndc.nasa.gov/api/v4/projects/155/packages/pypi"
+explicit = false
 
 [build-system]
 requires = ["hatchling"]

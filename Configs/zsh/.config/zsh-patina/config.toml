@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [highlighting]
 # Either the name of a built-in theme (e.g. `"simple"`, `"patina"`) or a string
 # in the form `"file:/path/mytheme.toml"` pointing to a custom theme toml file.
@@ -22,3 +23,7 @@ max_line_length = 20000
 # be aborted in the middle of a line. If you often deal with long lines that
 # take longer to highlight than the timeout, consider reducing `max_line_length`.
 timeout_ms = 500
+=======
+theme = "custom-tokyonight"
+
+>>>>>>> b0255a4 (feat(backup): add backup scripts and exclude files for structured backups)

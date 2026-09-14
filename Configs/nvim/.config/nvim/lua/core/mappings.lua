@@ -110,10 +110,10 @@ vim.keymap.set('n', '<leader>ta', function()
     vim.wo.colorcolumn = ''
     vim.o.showmode = false
     vim.o.showcmd = false
-    vim.o.laststatus = 0  -- Hide statusline
+    vim.o.laststatus = 0 -- Hide statusline
     vim.o.showtabline = 0 -- Hide tabline
     vim.o.ruler = false
-    vim.o.cmdheight = 1   -- Minimal command height
+    vim.o.cmdheight = 1 -- Minimal command height
 
     -- Disable diagnostics completely
     vim.diagnostic.enable(false)
@@ -158,7 +158,7 @@ vim.keymap.set('n', '<leader>ta', function()
     end)
     pcall(function()
       local ibl = require 'ibl'
-      ibl.setup({ enabled = false })
+      ibl.setup { enabled = false }
       ibl.setup_buffer(0, { enabled = false })
     end)
 
@@ -240,7 +240,7 @@ vim.keymap.set('n', '<leader>ta', function()
       if state.ibl_config and next(state.ibl_config) then
         ibl.setup(state.ibl_config)
       else
-        ibl.setup({ enabled = true })
+        ibl.setup { enabled = true }
       end
       ibl.setup_buffer(0, { enabled = true })
     end)
@@ -306,19 +306,19 @@ vim.api.nvim_create_autocmd('TextYankPost', {
       -- │ (box drawing light vertical) - indent guides
       -- ▁ ▂ ▃ ▄ ▅ ▆ ▇ █ (block elements) - various indicators
       local cleaned = line
-        :gsub('│', '')   -- Indent guides
-        :gsub('▏', '')   -- Vertical bar
-        :gsub('▎', '')   -- Vertical bar
-        :gsub('▍', '')   -- Vertical bar
-        :gsub('▌', '')   -- Vertical bar
-        :gsub('▋', '')   -- Vertical bar
-        :gsub('▊', '')   -- Vertical bar
-        :gsub('▉', '')   -- Vertical bar
-        :gsub('█', '')   -- Full block
-        :gsub('┃', '')   -- Box drawing
-        :gsub('┆', '')   -- Box drawing
-        :gsub('┇', '')   -- Box drawing
-        :gsub('⎪', '')   -- Terminal box drawing
+        :gsub('│', '') -- Indent guides
+        :gsub('▏', '') -- Vertical bar
+        :gsub('▎', '') -- Vertical bar
+        :gsub('▍', '') -- Vertical bar
+        :gsub('▌', '') -- Vertical bar
+        :gsub('▋', '') -- Vertical bar
+        :gsub('▊', '') -- Vertical bar
+        :gsub('▉', '') -- Vertical bar
+        :gsub('█', '') -- Full block
+        :gsub('┃', '') -- Box drawing
+        :gsub('┆', '') -- Box drawing
+        :gsub('┇', '') -- Box drawing
+        :gsub('⎪', '') -- Terminal box drawing
         -- Trim trailing whitespace that might be left after removing guides
         :gsub('%s+$', '')
 
@@ -326,8 +326,10 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     end
 
     -- Set the cleaned content back to the register
-    vim.fn.setreg(reg_name, cleaned_lines, vim.v.event.regtype)
+    vim.schedule(function()
+      vim.fn.setreg(reg_name, cleaned_lines, vim.v.event.regtype)
+    end)
   end,
-  desc = 'Remove virtual text from clipboard on yank'
+  desc = 'Remove virtual text from clipboard on yank',
 })
 -- }}}1
