@@ -52,9 +52,9 @@
 [http]
 	sslVerify = false
 [credential "https://github.com"]
-	helper = !/home/mfaine/.local/share/mise/shims/gh auth git-credential
+  helper = !~/.local/share/mise/shims/gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = !/home/mfaine/.local/share/mise/shims/gh auth git-credential
+  helper = !~/.local/share/mise/shims/gh auth git-credential
 [safe]
 	directory = /home/mfaine/.config/dotfiles
 [user]
@@ -120,5 +120,5 @@
 [diff]
 	colorMoved = zebra
 [credential "https://gitlab.enms.ndc.nasa.gov"]
-	helper = 
+	helper =
 	helper = !/home/mfaine/.local/share/mise/installs/glab/1.92.1/bin/glab auth git-credential
