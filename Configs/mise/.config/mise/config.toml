@@ -6,13 +6,16 @@
 "npm:copilot" = "latest"
 "npm:gitlab-search" = "latest"
 "npm:vscode-langservers-extracted" = "4.10.0"
-"npm:@google/gemini-cli" = "0.29.5"
+"npm:@google/gemini-cli" = "0.74.1"
+"npm:opencommit" = "latest"
 
 # Other Runtimes
-python = "3.13"
+python = "3.15"
 ruby = "latest"
 perl = "latest"
 rust = "latest"
+node = "latest"
+yarn = "latest"
 
 # Infrastructure & CLI
 terraform = "latest"
@@ -21,11 +24,10 @@ terraform-lsp = "latest"
 terraform-validator = "latest"
 tflint = "latest"
 packer = "latest"
-make = "latest"
 gh = "latest"
 glab = "latest"
 gopass = "latest"
-"ubi:docker/docker-credential-helpers" = { version = "latest", matching = "pass", rename_exe = "docker-credential-pass" }
+"github:docker/docker-credential-helpers" = { version = "latest", matching = "pass", rename_exe = { "docker-credential-pass" = "docker-credential-pass" } }
 
 # Development Tools
 "aqua:neovim/neovim" = "latest"
@@ -36,11 +38,13 @@ shfmt = "latest"
 yamllint = "latest"
 yamlfmt = "latest"
 markdownlint-cli2 = "latest"
-marksman = "2026-02-08"
+marksman = "2026-12-18"
 editorconfig-checker = "latest"
+"github:editorconfig-checker/editorconfig-checker" = { version = "latest", matching = "tar.gz" }
 usage = "latest"
+shellcheck = "0.12.0"
 
-# Python Tools (via pipx)
+# Python Tools (via pipx / uvx)
 uv = "latest"
 pipx = "latest"
 "pipx:pydocstyle" = "latest"
@@ -54,15 +58,15 @@ pipx = "latest"
 "pipx:autopep8" = "latest"
 "pipx:pylint" = "latest"
 "pipx:tldr" = "latest"
-"pipx:pre-commit" = "4.5.1"
-"pipx:ansible-lint" = "26.3.0"
+"pipx:pre-commit" = "4.7.0"
+"pipx:ansible-lint" = "26.11.1"
 black = "latest"
 
-# Binaries (via ubi)
-"ubi:alesbrelih/gitlab-ci-ls" = "latest"
-"ubi:uros-5/jinja-lsp" = "latest"
-"ubi:ogham/exa" = "latest"
-"ubi:jesseduffield/lazygit" = "latest"
+# Binaries (migrated from ubi to github)
+"github:alesbrelih/gitlab-ci-ls" = "latest"
+"github:uros-5/jinja-lsp" = "latest"
+"github:jesseduffield/lazygit" = "latest"
+# Note: ogham/exa is archived/unmaintained; you already have `eza = "latest"` below
 
 # Terminal Utilities
 bat = "latest"
@@ -72,7 +76,6 @@ zoxide = "latest"
 yq = "latest"
 jq = "latest"
 rg = "latest"
-ripgrep = "latest"
 fd = "latest"
 gdu = "latest"
 eza = "latest"
@@ -80,10 +83,6 @@ duf = "latest"
 tmux = "latest"
 glow = "latest"
 lazydocker = "latest"
-yarn = "latest"
-"npm:opencommit" = "latest"
-node = "latest"
-shellcheck = "0.11.0"
 "github:michel-kraemer/zsh-patina" = "latest"
 "github:google-antigravity/antigravity-cli" = "latest"
 
@@ -91,10 +90,9 @@ shellcheck = "0.11.0"
 _.source = '.env'
 
 [settings]
-always_keep_download = false
 always_keep_install = false
-plugin_autoupdate_last_check_duration = '1 week'
 activate_aggressive = false
 idiomatic_version_file_enable_tools = []
 experimental = false
 lockfile = false
+minimum_release_age = '0'

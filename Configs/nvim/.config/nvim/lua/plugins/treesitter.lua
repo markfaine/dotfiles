@@ -5,15 +5,13 @@ local is_large = function(buf)
   local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(buf))
   return ok and stats and stats.size and stats.size > (vim.g.large_file_threshold_bytes or 200 * 1024)
 end
--- use is_large to disable heavy features per buffer
 
 return {
   { -- nvim-treesitter core {{{1
     'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
     lazy = false,
     build = ':TSUpdate',
-    main = 'nvim-treesitter.config', -- use this module for opts
-
     opts = {
       ensure_installed = {
         'bash',
@@ -40,30 +38,32 @@ return {
         'gitattributes',
         'git_config',
       },
-      sync_install = false,
-      auto_install = true,
-
-      highlight = {
-        enable = true,
-        additional_vim_regex_highlighting = false,
-        disable = function(_, buf)
-          return is_large(buf)
-        end,
-      },
-
-      indent = {
-        enable = true,
-        disable = function(_, buf)
-          return is_large(buf)
-        end,
-      },
-
-      incremental_selection = {
-        enable = true,
-        disable = function(_, buf)
-          return is_large(buf)
-        end,
-      },
     },
+    config = function(_, opts)
+      local ts = require('nvim-treesitter')
+      ts.setup(opts)
+
+      -- Install missing parsers on startup
+      if opts.ensure_installed and #opts.ensure_installed > 0 then
+        ts.install(opts.ensure_installed)
+      end
+
+      -- Enable native treesitter highlighting & indentation with large-file guard
+      vim.api.nvim_create_autocmd('FileType', {
+        group = vim.api.nvim_create_augroup('user_treesitter_features', { clear = true }),
+        callback = function(ev)
+          if is_large(ev.buf) then
+            vim.treesitter.stop(ev.buf)
+            return
+          end
+
+          -- Start treesitter highlighting if a parser exists for this filetype
+          if pcall(vim.treesitter.start, ev.buf) then
+            -- Enable treesitter-based indentation
+            vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end,
+      })
+    end,
   },
 }
