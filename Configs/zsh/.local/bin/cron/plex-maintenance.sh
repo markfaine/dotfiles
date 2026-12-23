@@ -579,7 +579,7 @@ task_4_start_kometa() {
   fi
 
   log "Starting Kometa container..."
-  if /volume1/containers/docker/kometa/kometa_run_now.sh; then
+  if /opt/containers/docker/kometa/kometa_run_now.sh; then
     log_success "Kometa container started"
   else
     log_error "Failed to start Kometa container"

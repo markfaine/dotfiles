@@ -4,7 +4,7 @@ IFS=$'\n\t'
 
 #KEEPASS_DB_PATH="$HOME/sync/personal.kdbx"
 #KEEPASS_KEY_PATH="$HOME/sync/personal.keyx"
-#KEEPASS_DB_PASSWD="$(cat "$HOME/sync/.db-password" )"
+#KEEPASS_DB_PASSWD="$(cat "$HOME/sync/.db-password")"
 #export KEEPASS_DB_PATH KEEPASS_KEY_PATH KEEPASS_DB_PASSWD
 
 progname=$(basename "$0")
@@ -383,9 +383,9 @@ PY
 }
 
 DATABASE="${KEEPASSXC_DATABASE:-}"
-GROUP_PATH="system/docker-secrets"
+GROUP_PATH="Tokens"
 KEY_FILE=""
-YUBIKEY="2"
+YUBIKEY=""
 FORCE="false"
 DEBUG="false"
 KEEP_TEMP="false"
