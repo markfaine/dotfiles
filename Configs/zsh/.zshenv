@@ -119,13 +119,13 @@ export EDITOR=nvim
 export SYSTEMD_EDITOR=nvim
 
 # # Pager for various commands (bat provides syntax highlighting)
-if (( $+commands[bat] )); then
-  export PAGER="bat -p"
-  alias cat='bat -p'
-else
-  export PAGER="less"
-fi
-
+# if (( $+commands[bat] )); then
+#   export PAGER="bat -p"
+#   alias cat='bat -p'
+# else
+#   export PAGER="less"
+# fi
+#
 # Pager for git commands (use default PAGER)
 export GIT_PAGER="$PAGER"
 

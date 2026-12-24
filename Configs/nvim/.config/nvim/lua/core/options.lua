@@ -131,6 +131,17 @@ if vim.fn.has 'nvim-0.10' == 1 then
 end
 
 -- Clipboard configuration
+local function has_native_clipboard()
+  if vim.fn.has 'mac' == 1 then
+    return vim.fn.executable 'pbcopy' == 1 and vim.fn.executable 'pbpaste' == 1
+  elseif os.getenv 'WAYLAND_DISPLAY' ~= nil then
+    return vim.fn.executable 'wl-copy' == 1 and vim.fn.executable 'wl-paste' == 1
+  elseif os.getenv 'DISPLAY' ~= nil then
+    return (vim.fn.executable 'xclip' == 1) or (vim.fn.executable 'xsel' == 1)
+  end
+  return false
+end
+
 if vim.fn.has 'wsl' == 1 then
   -- Explicit configuration for Windows Subsystem for Linux
   vim.g.clipboard = {
@@ -145,20 +156,31 @@ if vim.fn.has 'wsl' == 1 then
     },
     cache_enabled = 0,
   }
-else
-  -- Fallback configuration for all other setups (macOS, native Linux, SSH, Tmux)
+elseif os.getenv 'SSH_TTY' ~= nil or not has_native_clipboard() then
+  -- Fallback to OSC 52 over SSH or when native clipboard binaries are missing
+  local osc52 = require 'vim.ui.clipboard.osc52'
+  local function paste_internal()
+    local content = vim.fn.getreg '0'
+    if content == '' then
+      return { {}, 'v' }
+    end
+    return { vim.fn.split(content, '\n', true), vim.fn.getregtype '0' }
+  end
+
   vim.g.clipboard = {
     name = 'OSC 52',
     copy = {
-      ['+'] = require('vim.ui.clipboard.osc52').copy,
-      ['*'] = require('vim.ui.clipboard.osc52').copy,
+      ['+'] = osc52.copy '+',
+      ['*'] = osc52.copy '*',
     },
     paste = {
-      ['+'] = require('vim.ui.clipboard.osc52').paste,
-      ['*'] = require('vim.ui.clipboard.osc52').paste,
+      ['+'] = paste_internal,
+      ['*'] = paste_internal,
     },
   }
 end
+-- When local with native binaries available, leaving vim.g.clipboard unset lets Neovim
+-- automatically bind to wl-copy/wl-paste, xclip/xsel, or pbcopy/pbpaste.
 
 -- Sync Neovim's default registers so standard 'y' and 'p' use the configured clipboard
 vim.opt.clipboard = 'unnamedplus'

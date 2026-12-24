@@ -3,8 +3,6 @@
 # NPM Packages
 "npm:yaml-language-server" = "latest"
 "npm:bash-language-server" = "latest"
-"npm:copilot" = "latest"
-"npm:gitlab-search" = "latest"
 "npm:vscode-langservers-extracted" = "4.10.0"
 "npm:@google/gemini-cli" = "0.74.1"
 "npm:opencommit" = "latest"
@@ -30,7 +28,7 @@ gopass = "latest"
 "github:docker/docker-credential-helpers" = { version = "latest", matching = "pass", rename_exe = { "docker-credential-pass" = "docker-credential-pass" } }
 
 # Development Tools
-"aqua:neovim/neovim" = "latest"
+neovim = "latest" # Uses vfox:jdx/vfox-neovim when aqua is disabled
 lua-language-server = "latest"
 stylua = "latest"
 tree-sitter = "latest"
@@ -39,7 +37,6 @@ yamllint = "latest"
 yamlfmt = "latest"
 markdownlint-cli2 = "latest"
 marksman = "2026-12-18"
-editorconfig-checker = "latest"
 "github:editorconfig-checker/editorconfig-checker" = { version = "latest", matching = "tar.gz" }
 usage = "latest"
 shellcheck = "0.12.0"
@@ -66,7 +63,6 @@ black = "latest"
 "github:alesbrelih/gitlab-ci-ls" = "latest"
 "github:uros-5/jinja-lsp" = "latest"
 "github:jesseduffield/lazygit" = "latest"
-# Note: ogham/exa is archived/unmaintained; you already have `eza = "latest"` below
 
 # Terminal Utilities
 bat = "latest"
@@ -84,7 +80,9 @@ tmux = "latest"
 glow = "latest"
 lazydocker = "latest"
 "github:michel-kraemer/zsh-patina" = "latest"
-"github:google-antigravity/antigravity-cli" = "latest"
+"github:Mikescher/better-docker-ps" = { version = "latest", rename_exe = "dops" }
+"github:binwiederhier/ntfy" = "latest"
+"github:google-antigravity/antigravity-cli" = { version = "1.6.4", rename_exe = "agy" }
 
 [env]
 _.source = '.env'
@@ -96,3 +94,4 @@ idiomatic_version_file_enable_tools = []
 experimental = false
 lockfile = false
 minimum_release_age = '0'
+disable_backends = ["aqua"]

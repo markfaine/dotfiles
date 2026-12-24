@@ -104,7 +104,6 @@ fi
 # Docs: https://github.com/marlonrichert/zsh-snap
 _load_plugins \
   "marlonrichert/zcolors" \
-  "MrXcitement/zsh-bat" \
   "thetic/extract,,,extract" \
   "zap-zsh/sudo" \
   "laggardkernel/zsh-thefuck,,,tf" || return
@@ -116,22 +115,22 @@ _load_plugins \
 # systemd, gpg-agent, keychain, or system default)
 
 # Define key paths
-CONFIG_KEY=$(grep -m1 "IdentityFile" "$ZDOTDIR/.ssh/config" 2>/dev/null | awk '{print $2}' | sed "s|^~|$HOME|")
-DEFAULT_KEY="$HOME/.ssh/id_rsa"
-SSH_ENV="$HOME/.ssh/agent.env"
-
-if [ -f "${SSH_ENV}" ]; then
-    zdebug ".zshrc: Sourcing $SSH_ENV"
-    . "${SSH_ENV}" > /dev/null
-    ps -ff | grep ${SSH_AGENT_PID} | grep ssh-agent > /dev/null || start_agent
-else
-    zdebug ".zshrc: Starting ssh-agent"
-    start_agent
-fi
-
-# Load identities once per shell initialization
-load_ssh_identities
-
+# CONFIG_KEY=$(grep -m1 "IdentityFile" "$ZDOTDIR/.ssh/config" 2>/dev/null | awk '{print $2}' | sed "s|^~|$HOME|")
+# DEFAULT_KEY="$HOME/.ssh/id_rsa"
+# SSH_ENV="$HOME/.ssh/agent.env"
+#
+# if [ -f "${SSH_ENV}" ]; then
+#     zdebug ".zshrc: Sourcing $SSH_ENV"
+#     . "${SSH_ENV}" > /dev/null
+#     ps -ff | grep ${SSH_AGENT_PID} | grep ssh-agent > /dev/null || start_agent
+# else
+#     zdebug ".zshrc: Starting ssh-agent"
+#     start_agent
+# fi
+#
+# # Load identities once per shell initialization
+# load_ssh_identities
+#
 # ==============================================================================
 # Load Shell Aliases
 # ==============================================================================
@@ -248,6 +247,11 @@ bindkey "${terminfo[kcub1]}"  backward-char          # Left Arrow
 bindkey "${terminfo[kcuf1]}"  forward-char           # Right Arrow
 bindkey "${terminfo[kcbt]}"   reverse-menu-complete  # Shift-Tab
 
+# Normal-mode fallbacks (xterm/kitty send CSI sequences when smkx is not enabled)
+bindkey '^H'   backward-delete-char   # Backspace
+bindkey '\e[H' beginning-of-line      # Home
+bindkey '\e[F' end-of-line            # End
+
 # Terminal-Specific Fixes (Ctrl + Arrows for Word Jumping)
 # These codes work across Kitty, Windows Terminal, and Konsole
 bindkey '^[[1;5C' forward-word       # Ctrl+Right
@@ -282,7 +286,7 @@ fi
 # ==============================================================================
 # Activate zsh-patina
 # ==============================================================================
-eval "$(zsh-patina activate)"
+# eval "$(zsh-patina activate)"
 
 
 # Added by Antigravity CLI installer

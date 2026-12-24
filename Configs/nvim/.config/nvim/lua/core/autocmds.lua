@@ -16,12 +16,12 @@ local augroups = {
 -- }}}1
 
 -- General Editor Behavior {{{1
--- Highlight yanked text
-vim.api.nvim_create_autocmd('TextYankPost', {
-  desc = 'Highlight yanked text',
+-- Highlight copy/pasted text
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
+  desc = 'Highlight yanked or pasted text',
   group = augroups.general,
   callback = function()
-    vim.highlight.on_yank { higroup = 'Visual', timeout = 200 }
+    vim.hl.hl_op { higroup = 'Visual', timeout = 200 }
   end,
 })
 

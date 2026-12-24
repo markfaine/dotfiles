@@ -10,18 +10,18 @@ Performance-oriented setup:
 return {
   -- Autocompletion core {{{1
   'saghen/blink.cmp',
-  event = 'InsertEnter',  -- load on first actual completion need
+  event = 'InsertEnter', -- load on first actual completion need
   version = '1.*',
   dependencies = {
     -- Copilot completion source (loads alongside blink)
-    'giuxtaposition/blink-cmp-copilot',
+    -- 'giuxtaposition/blink-cmp-copilot',
 
     -- Snippet engine
     {
       'L3MON4D3/LuaSnip',
       version = '2.*',
       build = (function()
-        if vim.fn.has('win32') == 1 or vim.fn.executable('make') == 0 then
+        if vim.fn.has 'win32' == 1 or vim.fn.executable 'make' == 0 then
           return
         end
         return 'make install_jsregexp'
@@ -86,31 +86,31 @@ return {
 
     -- Sources {{{1
     sources = {
-      default = { 'lsp', 'path', 'buffer', 'snippets', 'copilot' },
+      default = { 'lsp', 'path', 'buffer', 'snippets' },
       providers = {
         -- Make Copilot kind injection idempotent
-        copilot = {
-          name = 'copilot',
-          module = 'blink-cmp-copilot',
-          score_offset = 100,
-          async = true,
-          transform_items = function(_, items)
-            local types = require('blink.cmp.types')
-            local kinds = types.CompletionItemKind
-            local copilot_idx
-            for i, k in ipairs(kinds) do
-              if k == 'Copilot' then copilot_idx = i break end
-            end
-            if not copilot_idx then
-              table.insert(kinds, 'Copilot')
-              copilot_idx = #kinds
-            end
-            for _, item in ipairs(items) do
-              item.kind = copilot_idx
-            end
-            return items
-          end,
-        },
+        -- copilot = {
+        --   name = 'copilot',
+        --   module = 'blink-cmp-copilot',
+        --   score_offset = 100,
+        --   async = true,
+        --   transform_items = function(_, items)
+        --     local types = require('blink.cmp.types')
+        --     local kinds = types.CompletionItemKind
+        --     local copilot_idx
+        --     for i, k in ipairs(kinds) do
+        --       if k == 'Copilot' then copilot_idx = i break end
+        --     end
+        --     if not copilot_idx then
+        --       table.insert(kinds, 'Copilot')
+        --       copilot_idx = #kinds
+        --     end
+        --     for _, item in ipairs(items) do
+        --       item.kind = copilot_idx
+        --     end
+        --     return items
+        --   end,
+        -- },
       },
     },
     -- }}}1
